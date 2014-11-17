@@ -1,5 +1,13 @@
 # Installing Dependencies
 
+### Git, SVN and CMake
+
+The build script will fetch sources from [git](http://git-scm.com/) and [svn](http://tortoisesvn.net/) repositories and build from sources. You will need `git` and `svn` executables in the `PATH` environment variable. `patch` is also used but that usually ships with `git` windows installer.
+
+Make sure any `cmd line tools` installer options are checked. Especially the Tortoise SVN installer it might be unchecked by default.
+
+CMake is used as the pre build system for most of the dependencies and Tundra itself. Make sure `cmake.exe` is also in `PATH`.
+
 ### Android SDK
 
 Download and run the [Android SDK installer](https://developer.android.com/sdk/index.html). You can click the "GET THE SDK FOR AN EXISTING IDE" section if you don't want to install Eclipse/Android Studio IDE with the SDK. For building Tundra you wont be needing any Android specific IDEs.
@@ -43,11 +51,15 @@ We need to be able to call a lot of tools during the building from the above dep
 
 ### PATH
 
-Add the following to `PATH` environment variable: `%ANDROID_SDK%\tools;%ANDROID_SDK%\platform-tools;%MAKE_PATH%;%ANT_PATH%`.
+Add the following to end of `PATH` environment variable: `;%ANDROID_SDK%\tools;%ANDROID_SDK%\platform-tools;%MAKE_DIR%;%ANT_INSTALL_DIR%\bin`.
+
+If you think that any of the tools will be found from the incorrect place before in PATH, look at the below example that will prioritize these folders during development.
 
 ### Example batch script to not pollute PATH permanently
 
-Most developers don't like to pollute their `PATH` permanently if they are not going to use the tools very frequently. Here is a `SetupAndroidEnv.cmd` that you can save into `<TUNDRA_REPO>\tools\Windows` to make life a little easier.
+Most developers don't like to pollute their `PATH` permanently if they are not going to use the tools very frequently. Putting your Android paths at the end of `PATH` is not recommended. If any of the tools are picked up from earlier directories in `PATH`, Windows will pick it up and possibly use a tool that will cause bugs for you.
+
+Here is a `SetupAndroidEnv.cmd` that you can save into `<TUNDRA_REPO>\tools\Windows` to make life a little easier.
 
 ```
 set ANDROID_NDK=<ANDROID_NDK_INSTALL_DIR>
@@ -58,3 +70,55 @@ set PATH=%ANDROID_SDK%\tools;%ANDROID_SDK%\platform-tools;%MAKE_DIR%;%ANT_INSTAL
 :: Work around for make hanging one >1 -j. Comment below line if make freezes on you.
 :: set TUNDRA_DEPS_CPUS=1
 ```
+
+You will need to run this file once every time you open a new Windows Command Prompt.
+
+# Building Tundra Dependencies
+
+This step needs to be done once and subsequently every time the dependencies change. It is good to run this script each time you fetch new code from the upstream Tundra repository just in case.
+
+1. Open up a new Windows Command Promp `cmd.exe`
+2. `cd <TUNDRA_REPO>\tools\Windows`
+3. `SetupAndroidEnv.cmd` (skip this step if you configured env variables permanently above)
+4. `BuildAndroidDeps.cmd`
+ * The build script will print similar information than what this page provides. If you did all the above steps correctly you should be ready to continue. Hit any key to continue or Ctrl+C to abort.
+
+This script has now built all the needed dependencies to `<TUNDRA_REPO>\deps-android`.
+
+# Running Tundra CMake
+
+CMake needs to be once before initial build and subsequently any time CMake files are modified, but these runs should always be detected by `make` and ran automatically.
+
+1. `cd <TUNDRA_REPO>`
+2. `cmake-android.bat`
+
+# Building Tundra
+
+1. `cd <TUNDRA_REPO>\src\Android`
+2. Run `make`
+
+# Building Android APK
+
+1. `cd <TUNDRA_REPO>\src\Android`
+2. Copy assets from the Tundra bin directory by executing `CopyData.bat`
+3. Create the ant build files: `android update project -p . -t <targetAPINumber>`
+ * Only needed when building the first time
+ * Use `android list targets` to list your installed Android target API numbers
+4. Build the APK: `ant debug`
+ * Use `ant release` and sign your APK when creating an actual release build
+5. The APK is written to `<TUNDRA_REPO>\src\Android\bin` directory where it can be uploaded to a device or run on an emulator.
+
+# Deploying to a Android device
+
+Once you have the APK you can deploy it to your device with `adb -r bin/Tundra-debug.apk`. The `-r` will replace any existing installation if already present on the device.
+
+**Note:** You have to connect your device and enable "USB Debugging" in your Android devices settings. Where and how this is done many times varies on each device/OS, ask google for more details. Some devices also allow wifi debug connections, its up to you get that working if you want to explore it. 
+
+# Bringing it all together
+
+When doing development, you probably don't want to be running all the above steps separately every time you do C++ code changes. Here is a one liner for you:
+
+1. `cd <TUNDRA_REPO>\src\Android`
+2. `Copydata.bat && make && ant debug && adb -r bin/Tundra-debug.apk && adb logcat`
+
+The last `adb logcat` will connect to the device logs so you can monitor Tundra log prints.
