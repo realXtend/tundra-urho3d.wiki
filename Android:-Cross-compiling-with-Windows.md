@@ -40,6 +40,12 @@ Android NDK provides the `make` tool, however we have experienced the tool freez
 
 We will refer to the directory where `make` is with `<MAKE_DIR>` from now on. If you are using the NDK it will be `<ANDROID_NDK_INSTALL_DIR>\prebuilt\windows-x86_64\bin` or with MinGW `<MINGW_INSTALL_DIR>\msys\1.0\bin`.
 
+#### MinGW: make freeze work around
+
+If you experience MinGW make freezing when the build starts. You can try running `<MINGW_INSTALL_DIR>\bin\mingw-get upgrade msys-core-bin=1.0.17-1` which should be a version that does not have this bug yet.
+
+This freeze has been seen to happen on 64-bit Windows 8/8.1 with both NDK and MinGW make. You cant do anything about NDK make but you can downgrade the MinGW one.
+
 # Setting up the Environment
 
 We need to be able to call a lot of tools during the building from the above dependencies. This means we need to populate a few environment variables and add locations to `PATH`.
