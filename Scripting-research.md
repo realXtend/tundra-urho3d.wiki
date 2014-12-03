@@ -27,7 +27,9 @@ Support for iOS and web platform rules out scripting engines which are only able
 
 For familiarity with existing Tundra scripting, JavaScript would be an obvious choice. The API's can not be expected to stay 100% same compared to Tundra 2 though, as tundra-urho3d will not have Qt widgets in any case.
 
-For performance and platform support AngelScript is a strong contender. Urho3D itself supports AngelScript and Lua, but this does not have to affect the scripting language choice of tundra-urho3d, as it builds Urho3D without scripting support anyway, and will integrate scripting on its own. But as a performance and bindings benchmark, it can be noted that AngelScript examples in Urho3D run about 1.5x faster than their Lua counterparts. This is when using Lua without JIT. 
+For expressiveness, performance and platform support AngelScript is a strong contender. It is less known than Lua and AngelScript, but implements OO paradigm in a clean manner that resembles C++ / C# / Java.
+
+Urho3D itself supports AngelScript and Lua, but this does not have to affect the scripting language choice of tundra-urho3d, as it builds Urho3D without scripting support anyway, and will integrate scripting on its own. But as a performance and bindings benchmark, it can be noted that AngelScript examples in Urho3D run about 1.5x faster than their Lua counterparts. This is when using Lua without JIT. 
 
 As a scripting engine, AngelScript is a small and easily manageable, and supported on all listed platforms. The web platform will require using of generic bindings, as the native bindings (machine code) are not available.
 
