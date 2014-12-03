@@ -1,6 +1,8 @@
+## Overview
+
 Being able to author scene functionality through scripts is a vital part of a virtual world toolkit. The existing Tundra 2.0 uses Qt's QtScript engine to implement support of JavaScript for scripting. tundra-urho3d does not yet have a scripting engine embedded. This document describes some requirements and findings regarding to scripting support, but does not commit to any decisions yet.
 
-# Requirements
+## Requirements
 
 The following factors affect choice of the scripting language and its engine:
 
@@ -11,7 +13,7 @@ The following factors affect choice of the scripting language and its engine:
 
 QtScript's downsides are a big memory footprint (about 1MB) and ineffective bindings. Due to tundra-urho3d not using Qt it is also out of the question.
 
-# Platforms
+## Platforms
 
 The following platforms are considered here:
 
@@ -21,7 +23,7 @@ The following platforms are considered here:
 
 Support for iOS and web platform rules out scripting engines which are only able to function through JIT compilation to machine code. For example Google V8 or LuaJIT would not run on iOS.
 
-# Language choices
+## Language choices
 
 For familiarity with existing Tundra scripting, JavaScript would be an obvious choice. The API's can not be expected to stay 100% same compared to Tundra 2.0 though, as tundra-urho3d will not have Qt widgets in any case.
 
@@ -33,6 +35,6 @@ On the web platform there will be a performance penalty of running the scripting
 
 Using JavaScript as a scripting language, this might be possible to circumvent by not compiling a JavaScript VM such as SpiderMonkey through Emscripten, but evaluating scene script assets with the browser's JavaScript environment. This is similar to how eg. webrocket runs scripts. The tundra-urho3d C++ classes would be exposed as JavaScript-visible using embind. This requires additional research to determine the actual feasibility.
 
-# Bindings generation
+## Bindings generation
 
 Regardless of the language and scripting engine chosen, an important part of the scripting work is to automate the generation of Tundra C++ class bindings. When new variables / functions are added to Tundra classes, generation of updated bindings should ideally be a "run this batch file" kind of operation, without manual tweaking needed afterward. This may require annotating the Tundra C++ headers.
