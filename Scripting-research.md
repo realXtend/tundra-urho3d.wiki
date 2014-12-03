@@ -1,6 +1,6 @@
 ## Overview
 
-Being able to author scene functionality through scripts is a vital part of a virtual world toolkit. Tundra 2 uses Qt's QtScript engine to implement support of JavaScript for scripting. tundra-urho3d does not yet have a scripting engine embedded. This document describes some requirements and findings regarding to scripting support, but does not commit to any decisions yet.
+Being able to author scene functionality through scripts is a vital part of a virtual world toolkit. Tundra 2 uses Qt's QtScript engine to implement support of JavaScript for scripting. tundra-urho3d does not yet have a scripting engine embedded. This document describes some requirements and findings regarding scripting support, but does not commit to any decisions yet.
 
 ## Requirements
 
