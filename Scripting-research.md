@@ -1,6 +1,6 @@
 ## Overview
 
-Being able to author scene functionality through scripts is a vital part of a virtual world toolkit. The existing Tundra 2.0 uses Qt's QtScript engine to implement support of JavaScript for scripting. tundra-urho3d does not yet have a scripting engine embedded. This document describes some requirements and findings regarding to scripting support, but does not commit to any decisions yet.
+Being able to author scene functionality through scripts is a vital part of a virtual world toolkit. Tundra 2 uses Qt's QtScript engine to implement support of JavaScript for scripting. tundra-urho3d does not yet have a scripting engine embedded. This document describes some requirements and findings regarding to scripting support, but does not commit to any decisions yet.
 
 ## Requirements
 
@@ -25,7 +25,7 @@ Support for iOS and web platform rules out scripting engines which are only able
 
 ## Language choices
 
-For familiarity with existing Tundra scripting, JavaScript would be an obvious choice. The API's can not be expected to stay 100% same compared to Tundra 2.0 though, as tundra-urho3d will not have Qt widgets in any case.
+For familiarity with existing Tundra scripting, JavaScript would be an obvious choice. The API's can not be expected to stay 100% same compared to Tundra 2 though, as tundra-urho3d will not have Qt widgets in any case.
 
 For performance and platform support AngelScript is a strong contender. Urho3D itself supports AngelScript and Lua, but this does not have to affect the scripting language choice of tundra-urho3d, as it builds Urho3D without scripting support anyway, and will integrate scripting on its own. But as a performance and bindings benchmark, it can be noted that AngelScript examples in Urho3D run about 1.5x faster than their Lua counterparts. This is when using Lua without JIT. 
 
