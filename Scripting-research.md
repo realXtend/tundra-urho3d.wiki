@@ -4,8 +4,8 @@ Being able to author scene functionality through scripts is a vital part of a vi
 
 The following factors affect choice of the scripting language and its engine:
 
-- Familiarity and expressiveness of the language (basically, how easy/powerful will it be to use?)
-- Platform support of the execution engine
+- Familiarity and expressiveness of the language (basically, how easy/powerful will it be to use, and how intuitively it matches the C++ API)
+- Platform support of the scripting engine
 - Performance of the scripting engine. Both in terms of running the language itself, and the binding of Tundra's C++ objects (which includes marshalling data between script & C++)
 - License of the scripting engine. Should be permissive such as MIT/BSD/Apache.
 
