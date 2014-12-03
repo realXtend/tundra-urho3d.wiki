@@ -31,7 +31,7 @@ As an execution engine, AngelScript is a small and easily manageable, and suppor
 
 On the web platform there will be a performance penalty of running the scripting engine inside the browser's JavaScript environment. 
 
-Using JavaScript as a scripting language, this might be possible to circumvent by not compiling a JavaScript VM such as SpiderMonkey through Emscripten, but evaluating scene script assets with the browser's JavaScript environment. This is similar to how eg. webrocket runs scripts. This requires additional research to determine the actual feasibility.
+Using JavaScript as a scripting language, this might be possible to circumvent by not compiling a JavaScript VM such as SpiderMonkey through Emscripten, but evaluating scene script assets with the browser's JavaScript environment. This is similar to how eg. webrocket runs scripts. The tundra-urho3d C++ classes would be exposed as JavaScript-visible using embind. This requires additional research to determine the actual feasibility.
 
 # Bindings generation
 
