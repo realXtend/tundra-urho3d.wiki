@@ -2,9 +2,9 @@
 
 ### Git, SVN and CMake
 
-The build script will fetch sources from [git](http://git-scm.com/) and [svn](http://tortoisesvn.net/) repositories and build from sources. You will need `git` and `svn` executables in the `PATH` environment variable. `patch` is also used but that usually ships with `git` windows installer.
+The build script will fetch sources from [git](http://git-scm.com/) and [svn](http://tortoisesvn.net/) repositories and build from sources. You will need `git` and `svn` executables in the `PATH` environment variable. `patch` is also used but that usually ships with `git` Windows installer.
 
-Make sure any `cmd line tools` installer options are checked. Especially the Tortoise SVN installer it might be unchecked by default.
+Make sure any `cmd line tools` installer options are checked. Especially the Tortoise SVN installer might have the options unchecked by default.
 
 CMake is used as the pre build system for most of the dependencies and Tundra itself. Make sure `cmake.exe` is also in `PATH`.
 
@@ -18,7 +18,7 @@ We will refer to the install directory as `<ANDROID_SDK_INSTALL_DIR>` from now o
 
 ### Android NDK
 
-Download and run the [Android NDK installer](https://developer.android.com/tools/sdk/ndk/index.html). You should pick the appropriate 32 or 64-bit version for Windows. 64bit version has been tested to work.
+Download and run the [Android NDK installer](https://developer.android.com/tools/sdk/ndk/index.html). You should pick the appropriate 32 or 64-bit version for Windows. 64-bit version has been tested to work.
 
 **Version note:** Version `r10c` is the latest version tested to work. Please report an issue if you install a later one which does not work with these instructions. Especially on the NDK Google does not provide easy to find links for anything but the latest release.
 
@@ -34,17 +34,17 @@ We will refer to the install directory as `<ANT_INSTALL_DIR>` from now on.
 
 ### Make
 
-Make is a built tool for C/C++. Android NDK will provide the cross compilation tools, make will be using tools as instructed by the projects Makefile. Make is traditionally a Linux tool but with cross compilation we will need a Windows version of it.
+Make is a built tool for C/C++. Android NDK will provide the cross-compilation tools, make will be using tools as instructed by the projects Makefile. Make is traditionally a Linux tool but with cross-compilation we will need a Windows version of it.
 
 Android NDK provides the `make` tool, however we have experienced the tool freezing in the build if you use `-jN` where N>0. You can also use [MinGW installer](http://sourceforge.net/projects/mingw/files/latest/download).
 
 We will refer to the directory where `make` is with `<MAKE_DIR>` from now on. If you are using the NDK it will be `<ANDROID_NDK_INSTALL_DIR>\prebuilt\windows-x86_64\bin` or with MinGW `<MINGW_INSTALL_DIR>\msys\1.0\bin`.
 
-##### MinGW: make freeze work around
+##### MinGW: make freeze workaround
 
 If you experience MinGW make freezing when the build starts. You can try running `<MINGW_INSTALL_DIR>\bin\mingw-get upgrade msys-core-bin=1.0.17-1` which should be a version that does not have this bug yet.
 
-This freeze has been seen to happen on 64-bit Windows 8/8.1 with both NDK and MinGW make. You cant do anything about NDK make but you can downgrade the MinGW one.
+This freeze has been seen to happen on 64-bit Windows 8/8.1 with both NDK and MinGW make. You can't do anything about NDK make but you can downgrade the MinGW one.
 
 # Setting up the Environment
 
@@ -83,7 +83,7 @@ You will need to run this file once every time you open a new Windows Command Pr
 
 This step needs to be done once and subsequently every time the dependencies change. It is good to run this script each time you fetch new code from the upstream Tundra repository just in case.
 
-1. Open up a new Windows Command Promp `cmd.exe`
+1. Open up a new Windows Command Prompt `cmd.exe`
 2. `cd <TUNDRA_REPO>\tools\Windows`
 3. `SetupAndroidEnv.cmd` (skip this step if you configured env variables permanently above)
 4. `BuildAndroidDeps.cmd`
@@ -118,13 +118,13 @@ CMake needs to be once before initial build and subsequently any time CMake file
 
 Once you have the APK you can deploy it to your device with `adb -r bin/Tundra-debug.apk`. The `-r` will replace any existing installation if already present on the device.
 
-**Note:** You have to connect your device and enable "USB Debugging" in your Android devices settings. Where and how this is done many times varies on each device/OS, ask google for more details. Some devices also allow wifi debug connections, its up to you get that working if you want to explore it. 
+**Note:** You have to connect your device and enable "USB Debugging" in your Android devices settings. Where and how this is done many times varies on each device/OS, ask Google for more details. Some devices also allow WiFi debug connections, its up to you get that working if you want to explore it. 
 
 # Bringing it all together
 
 When doing development, you probably don't want to be running all the above steps separately every time you do C++ code changes. Here is a one liner for you:
 
 1. `cd <TUNDRA_REPO>\src\Android`
-2. `Copydata.bat && make && ant debug && adb -r bin/Tundra-debug.apk && adb logcat`
+2. `CopyData.bat && make && ant debug && adb -r bin/Tundra-debug.apk && adb logcat`
 
 The last `adb logcat` will connect to the device logs so you can monitor Tundra log prints.
